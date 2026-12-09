@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOKĀS — La plateforme · Location & vente</title>
+  <meta name="description" content="Le marché LOKĀS : location et vente de planches de surf entre locaux en Guadeloupe. Crée ton compte, publie une annonce à louer, à vendre ou les deux, et paie en liquide à la remise. Paiement en ligne bientôt.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="platform.css">
+</head>
+<body class="platform-body">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Décor : le mur de béton -->
+  <div class="wall" aria-hidden="true"></div>
+  <div class="wall-grain" aria-hidden="true"></div>
+  <div class="wall-vignette" aria-hidden="true"></div>
+
+  <!-- Icônes -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6.2c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.4 12 2.4 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5S19 14.8 19 9a7 7 0 1 0-14 0c0 5.8 7 12.5 7 12.5Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5 14.6 9l6.9.3-5.4 4.3 1.9 6.7-6-3.8-6 3.8 1.9-6.7-5.4-4.3 6.9-.3L12 2.5Z" fill="currentColor"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5h19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  </svg>
+
+  <!-- En-tête -->
+  <header class="site-header is-scrolled pf-header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="LOKĀS, retour à l'accueil">
+        <img src="assets/logo-tag-yellow.png" alt="" class="brand-tag" width="1200" height="709">
+        <span class="brand-meta">LA PLATEFORME<span>LOC &amp; VENTE · 971</span></span>
+      </a>
+
+      <nav class="main-nav pf-nav" aria-label="Navigation plateforme">
+        <a href="#annonces" data-view-link="market"><span>01</span> LES ANNONCES</a>
+        <a href="#compte" data-view-link="account"><span>02</span> MON COMPTE</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-ig" href="https://instagram.com/lokas.gp" target="_blank" rel="noopener" aria-label="Instagram LOKĀS">
+          <svg class="icon"><use href="#icon-instagram"/></svg>
+          <span>IG</span>
+        </a>
+        <a class="btn btn--primary btn--header" href="#compte" id="header-account" data-account-cta>CONNEXION <svg class="icon"><use href="#icon-user"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= MARCHÉ ================= -->
+    <section class="pf-view" id="view-market">
+      <div class="container">
+        <div class="pf-hero">
+          <div class="pf-hero-copy">
+            <span class="pf-kicker"><span class="status-dot" aria-hidden="true"></span> LE MARCHÉ LOKĀS · GUADELOUPE · 971</span>
+            <h1 class="pf-title">LOUE.<br>ACHÈTE.<br><span>RIDE.</span></h1>
+            <p class="pf-lead">Des planches de locaux, à louer, à vendre, ou les deux. Tu vois l'offre direct, tu réserves avec ton compte, et tu paies en liquide à la remise. Le paiement en ligne arrive bientôt.</p>
+            <div class="pf-hero-actions">
+              <a class="btn btn--primary" href="#compte" data-account-cta>OUVRIR MON COMPTE <svg class="icon"><use href="#icon-arrow"/></svg></a>
+              <span class="pf-payline"><svg class="icon"><use href="#icon-lock"/></svg> Liquide en main propre <b>·</b> <svg class="icon"><use href="#icon-card"/></svg> Paiement en ligne bientôt</span>
+            </div>
+          </div>
+
+          <aside class="pf-board" aria-label="Résumé du marché">
+            <span class="pf-board-tape" aria-hidden="true"></span>
+            <img class="pf-board-skull" src="assets/logo-skull-yellow.png" alt="" aria-hidden="true" width="900" height="857">
+            <span class="pf-board-kicker">ÉTAT DU MARCHÉ</span>
+            <div class="pf-board-stats">
+              <div><strong id="stat-listings">03</strong><span>annonces<br>en ligne</span></div>
+              <div><strong>01</strong><span>mode<br>de paiement</span></div>
+              <div><strong>2%</strong><span>commission<br>en ligne (bientôt)</span></div>
+            </div>
+            <p class="pf-board-note">Compte gratuit. Annonce en 2 minutes. 0 % en liquide. Paiement en ligne bientôt (2 %).</p>
+            <span class="pf-board-stamp" aria-hidden="true">LOKĀS<br>VERIFIED</span>
+          </aside>
+        </div>
+
+        <div class="pf-toolbar">
+          <div class="offer-filters" role="group" aria-label="Filtrer par type d'offre">
+            <button class="offer-filter is-active" type="button" data-offer="all" aria-pressed="true">TOUT <span id="count-all">3</span></button>
+            <button class="offer-filter" type="button" data-offer="location" aria-pressed="false">À LOUER <span id="count-location">2</span></button>
+            <button class="offer-filter" type="button" data-offer="vente" aria-pressed="false">À VENDRE <span id="count-vente">2</span></button>
+            <button class="offer-filter" type="button" data-offer="both" aria-pressed="false">LOUER &amp; VENDRE <span id="count-both">1</span></button>
+          </div>
+          <p class="pf-count" id="market-count" aria-live="polite">3 annonces affichées</p>
+        </div>
+
+        <div class="listing-grid" id="listings-grid"></div>
+
+        <div class="pf-empty" id="market-empty" hidden>
+          <span class="pf-empty-stamp">NO WAVE</span>
+          <h2>AUCUNE ANNONCE ICI.</h2>
+          <p>Change de filtre, ou publie la tienne depuis ton compte. Le marché se construit avec les locaux.</p>
+          <a class="btn btn--primary" href="#compte" data-create="both">PUBLIER UNE PLANCHE <svg class="icon"><use href="#icon-plus"/></svg></a>
+        </div>
+
+        <div class="pf-market-foot">
+          <span class="marker-note">annonce claire, prix clair, ride clair.</span>
+          <span>Chaque fiche indique <b>À LOUER</b>, <b>À VENDRE</b> ou <b>LES DEUX</b>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPTE ================= -->
+    <section class="pf-view" id="view-account" hidden>
+      <div class="container">
+        <!-- Non connecté -->
+        <div class="account-gate" id="account-auth">
+          <div class="account-gate-copy">
+            <span class="pf-kicker">ESPACE COMPTE · 971</span>
+            <h1 class="account-title">TES PLANCHES.<br>TON <span>COMPTE.</span></h1>
+            <p class="account-lead">Un compte pour réserver, acheter, publier et gérer tes annonces. Que tu veuilles vendre, louer, ou les deux.</p>
+
+            <ul class="account-benefits">
+              <li><span>01</span> Réserver ou acheter une planche du marché.</li>
+              <li><span>02</span> Publier une annonce en 2 minutes.</li>
+              <li><span>03</span> Payer en liquide à la remise. Paiement en ligne bientôt.</li>
+            </ul>
+
+            <div class="account-pay">
+              <span class="pay-chip"><svg class="icon"><use href="#icon-lock"/></svg> LIQUIDE EN MAIN PROPRE</span>
+              <span class="pay-chip pay-chip--stripe"><svg class="icon"><use href="#icon-card"/></svg> STRIPE · BIENTÔT</span>
+            </div>
+          </div>
+
+          <div class="auth-card">
+            <span class="auth-tape" aria-hidden="true"></span>
+            <img class="auth-skull" src="assets/logo-skull-black.png" alt="" aria-hidden="true" width="900" height="857">
+            <div class="auth-tabs" role="tablist" aria-label="Connexion ou création de compte">
+              <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">CONNEXION</button>
+              <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup">CRÉER UN COMPTE</button>
+            </div>
+
+            <form class="auth-form" id="login-form" novalidate>
+              <label>EMAIL <input type="email" name="email" autocomplete="email" placeholder="toi@lokas.gp" required></label>
+              <label>MOT DE PASSE <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required></label>
+              <p class="auth-error" id="login-error" role="alert" hidden></p>
+              <button class="btn btn--primary btn--full" type="submit">SE CONNECTER <svg class="icon"><use href="#icon-arrow"/></svg></button>
+              <p class="auth-demo">Compte gratuit. Paiement en liquide à la remise.</p>
+            </form>
+
+            <form class="auth-form" id="signup-form" novalidate hidden>
+              <label>TON PSEUDO <input type="text" name="pseudo" autocomplete="nickname" placeholder="Kev' du Moule" required></label>
+              <label>EMAIL <input type="email" name="email" autocomplete="email" placeholder="toi@lokas.gp" required></label>
+              <label>MOT DE PASSE <input type="password" name="password" autocomplete="new-password" placeholder="6 caractères minimum" minlength="6" required></label>
+              <p class="auth-error" id="signup-error" role="alert" hidden></p>
+              <button class="btn btn--primary btn--full" type="submit">CRÉER MON COMPTE <svg class="icon"><use href="#icon-arrow"/></svg></button>
+              <p class="form-note">Compte et annonces stockés côté serveur. Paiement en liquide à la remise.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Connecté -->
+        <div class="account-dashboard" id="account-dashboard" hidden>
+          <div class="account-head">
+            <div>
+              <span class="pf-kicker">ESPACE COMPTE · CONNECTÉ</span>
+              <h1 class="account-title">WAX ON,<br><span id="account-pseudo">RIDER</span>.</h1>
+              <p class="account-lead">Tu publies, tu réserves, tu gères. Tout part d'ici.</p>
+            </div>
+            <button class="btn btn--ghost btn--logout" type="button" data-logout>SE DÉCONNECTER <svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+          </div>
+
+          <div class="account-stats">
+            <div><strong id="account-total">0</strong><span>annonces<br>en ligne</span></div>
+            <div><strong id="account-rent">0</strong><span>offres<br>à louer</span></div>
+            <div><strong id="account-sale">0</strong><span>offres<br>à vendre</span></div>
+          </div>
+
+          <div class="account-actions">
+            <article class="account-action account-action--rent">
+              <span class="account-action-num">01</span>
+              <h2>LOUER</h2>
+              <p>Mets ta planche au service des sessions locales. Tu fixes ton prix/jour, tu gardes la caution.</p>
+              <button class="btn btn--primary" type="button" data-create="location">LOUER UNE PLANCHE <svg class="icon"><use href="#icon-plus"/></svg></button>
+            </article>
+
+            <article class="account-action account-action--sale">
+              <span class="account-action-num">02</span>
+              <h2>VENDRE</h2>
+              <p>Une planche qui dort ? Vends-la à un rider du coin. Paiement en ligne bientôt (2 %).</p>
+              <button class="btn btn--primary" type="button" data-create="vente">VENDRE UNE PLANCHE <svg class="icon"><use href="#icon-plus"/></svg></button>
+            </article>
+
+            <article class="account-action account-action--both">
+              <span class="account-action-num">03</span>
+              <h2>LOUER &amp; VENDRE</h2>
+              <p>Les deux dans une seule annonce : le rider teste avant d'acheter, ou loue pour la session.</p>
+              <button class="btn btn--primary" type="button" data-create="both">PUBLIER LES DEUX <svg class="icon"><use href="#icon-plus"/></svg></button>
+            </article>
+          </div>
+
+          <div class="my-listings">
+            <div class="my-listings-head">
+              <div>
+                <span class="pf-kicker">MES ANNONCES</span>
+                <h2>CE QUE TU AS EN LIGNE.</h2>
+              </div>
+              <button class="btn btn--outline" type="button" data-create="both">+ NOUVELLE ANNONCE</button>
+            </div>
+            <div class="my-listings-grid" id="my-listings-grid"></div>
+            <div class="my-listings-empty" id="my-listings-empty" hidden>
+              <p>Tu n'as encore rien en ligne. Choisis <b>louer</b>, <b>vendre</b> ou <b>les deux</b> ci-dessus.</p>
+            </div>
+          </div>
+
+          <div class="my-orders">
+            <div class="my-listings-head">
+              <div>
+                <span class="pf-kicker">MES DEMANDES</span>
+                <h2>LOCATIONS &amp; ACHATS.</h2>
+              </div>
+              <span class="my-orders-note">Liquide</span>
+            </div>
+            <div class="my-orders-list" id="my-orders-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page compact -->
+  <footer class="pf-footer">
+    <div class="container pf-footer-inner">
+      <div class="pf-footer-brand">
+        <img src="assets/logo-tag-yellow.png" alt="LOKĀS" width="1200" height="709" loading="lazy">
+        <img class="pf-footer-skull" src="assets/logo-skull-yellow.png" alt="" aria-hidden="true" width="900" height="857" loading="lazy">
+        <span>BITUME &amp; WAX · GUADELOUPE · 971</span>
+      </div>
+      <nav class="pf-footer-nav" aria-label="Liens plateforme">
+        <a href="index.html">L'INDEX</a>
+        <a href="#annonces">LES ANNONCES</a>
+        <a href="#compte">MON COMPTE</a>
+        <a href="https://instagram.com/lokas.gp" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+      </nav>
+      <span class="pf-footer-note">Paiement liquide (0 %). Paiement en ligne bientôt (2 % de commission).</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Retour en haut">
+    <svg class="icon"><use href="#icon-arrow"/></svg>
+  </button>
+
+  <!-- MODAL ANNONCE -->
+  <dialog class="modal modal--board pf-detail" id="board-modal">
+    <div class="modal-sheet">
+      <span class="tape tape--modal-tl" aria-hidden="true"></span>
+      <span class="tape tape--modal-br" aria-hidden="true"></span>
+      <button class="modal-close" type="button" data-close aria-label="Fermer l'annonce">✕</button>
+
+      <div class="modal-board-grid">
+        <div class="modal-visual">
+          <img class="board-photo" id="detail-photo" alt="" width="440" height="1120">
+          <span class="offer-flag offer-flag--modal" id="detail-flag"></span>
+          <span class="modal-visual-stamp">LOKĀS<br>VERIFIED</span>
+        </div>
+
+        <div class="modal-info">
+          <span class="modal-kicker">ANNONCE / <span id="detail-ref">#001</span> · <span id="detail-owner-kicker">KEV'</span></span>
+          <h2 id="detail-title">THE MOULE PUNCH</h2>
+          <p class="modal-type" id="detail-type">SHORTBOARD · LE MOULE</p>
+          <p class="modal-desc" id="detail-desc"></p>
+
+          <dl class="modal-specs">
+            <div><dt>TAILLE</dt><dd id="detail-size">5'10"</dd></div>
+            <div><dt>VOLUME</dt><dd id="detail-volume">28,5 L</dd></div>
+            <div><dt>SHAPE</dt><dd id="detail-shape">Squash tail</dd></div>
+            <div><dt>ÉTAT</dt><dd id="detail-condition">8/10</dd></div>
+            <div><dt>SPOT</dt><dd id="detail-spot">Le Moule</dd></div>
+            <div><dt>OFFRE</dt><dd id="detail-offer">Louer &amp; vendre</dd></div>
+          </dl>
+
+          <div class="detail-prices" id="detail-prices"></div>
+
+          <div class="detail-rent" id="detail-rent-dates" hidden>
+            <p class="form-title">DATES DE LOCATION</p>
+            <div class="field-row">
+              <label>DU <input type="date" id="detail-from" required></label>
+              <label>AU <input type="date" id="detail-to" required></label>
+            </div>
+            <p class="detail-total" id="detail-total-line">2 jours · <b>50 €</b></p>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn btn--primary" type="button" id="detail-rent" hidden>RÉSERVER <svg class="icon"><use href="#icon-arrow"/></svg></button>
+            <button class="btn btn--outline" type="button" id="detail-buy" hidden>ACHETER <svg class="icon"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <p class="detail-paynote"><svg class="icon"><use href="#icon-lock"/></svg> Paiement : liquide en main propre. Paiement en ligne bientôt.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL PAIEMENT -->
+  <dialog class="modal pf-payment" id="payment-modal">
+    <div class="modal-sheet">
+      <span class="tape tape--modal-tl" aria-hidden="true"></span>
+      <span class="tape tape--modal-br" aria-hidden="true"></span>
+      <button class="modal-close" type="button" data-close aria-label="Fermer le paiement">✕</button>
+
+      <div id="payment-flow">
+        <span class="modal-kicker">PAIEMENT / 971</span>
+        <h2 class="payment-title" id="pay-title">RÉSERVER.</h2>
+
+        <div class="pay-summary">
+          <div class="pay-summary-row"><span>PLANCHE</span><strong id="pay-board">—</strong></div>
+          <div class="pay-summary-row" id="pay-dates-row"><span>DATES</span><strong id="pay-dates">—</strong></div>
+          <div class="pay-summary-row pay-summary-total"><span>TOTAL</span><strong id="pay-total">—</strong></div>
+          <div class="pay-summary-row pay-summary-commission" id="pay-commission-row" hidden><span>COMMISSION LOKĀS (2 %)</span><strong id="pay-commission">—</strong></div>
+          <div class="pay-summary-row pay-summary-net" id="pay-net-row" hidden><span>NET RIDER</span><strong id="pay-net">—</strong></div>
+        </div>
+
+        <div class="pay-methods" role="radiogroup" aria-label="Moyen de paiement">
+          <label class="pay-method">
+            <input type="radio" name="pay-method" value="cash" checked>
+            <span class="pay-method-icon"><svg class="icon"><use href="#icon-lock"/></svg></span>
+            <span class="pay-method-copy"><strong>LIQUIDE EN MAIN PROPRE</strong><small>Tu règles au rider à la remise de la planche. Aucun frais en ligne.</small></span>
+            <span class="pay-method-tag">CASH</span>
+          </label>
+
+          <label class="pay-method pay-method--soon">
+            <input type="radio" name="pay-method" value="stripe" disabled>
+            <span class="pay-method-icon"><svg class="icon"><use href="#icon-card"/></svg></span>
+            <span class="pay-method-copy"><strong>EN LIGNE · STRIPE</strong><small>Le paiement en ligne arrive bientôt. En attendant, règle en liquide à la remise.</small></span>
+            <span class="pay-method-tag pay-method-tag--soon">BIENTÔT</span>
+          </label>
+        </div>
+
+        <div class="cash-panel" id="cash-panel">
+          <span class="cash-stamp">SANS CARTE</span>
+          <p>On enregistre ta demande. Le rider te contacte pour fixer le point de rendez-vous, vérifier l'état de la planche et encaisser le liquide. La caution reste encadrée.</p>
+        </div>
+
+        <div class="stripe-panel" id="stripe-panel" hidden>
+          <div class="stripe-demo-head">
+            <span class="stripe-badge">STRIPE · BIENTÔT</span>
+            <span class="stripe-live">NON DISPONIBLE</span>
+          </div>
+          <p>Le paiement en ligne est en préparation. Il sera activé avec Stripe Checkout (carte bancaire, 2 % de commission LOKĀS). Aucune carte n'est demandée aujourd'hui.</p>
+        </div>
+
+        <button class="btn btn--primary btn--full pay-confirm" type="button" id="pay-confirm">CONFIRMER — <span id="pay-confirm-amount">—</span></button>
+        <p class="form-note">Paiement en liquide à la remise. Aucune transaction en ligne pour l'instant.</p>
+      </div>
+
+      <div class="pay-success" id="pay-success" hidden>
+        <span class="success-stamp" id="pay-success-stamp">RÉSERVATION<br>ENREGISTRÉE</span>
+        <h3 id="pay-success-title">C'EST DANS LA BOÎTE.</h3>
+        <p id="pay-success-text">Le rider te contacte pour la remise.</p>
+        <div class="pay-ref">RÉF. <strong id="pay-success-ref">—</strong></div>
+        <button class="btn btn--ghost" type="button" data-close>FERMER</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL NOUVELLE ANNONCE -->
+  <dialog class="modal modal--listing pf-listing" id="listing-modal">
+    <div class="modal-sheet">
+      <span class="tape tape--modal-tl" aria-hidden="true"></span>
+      <span class="tape tape--modal-br" aria-hidden="true"></span>
+      <button class="modal-close" type="button" data-close aria-label="Fermer le formulaire">✕</button>
+
+      <div class="listing-head">
+        <span class="modal-kicker">NOUVELLE ANNONCE / 971</span>
+        <h2>METTRE UNE PLANCHE<br>EN <span class="hl">LIGNE.</span></h2>
+        <p>Choisis ton offre, remplis la fiche, et c'est en ligne. Tu pourras la supprimer depuis ton compte.</p>
+      </div>
+
+      <form class="listing-form" id="listing-form" novalidate>
+        <fieldset class="offer-choice">
+          <legend>TON OFFRE</legend>
+          <label class="offer-choice-item">
+            <input type="radio" name="offerType" value="location" checked>
+            <span class="offer-choice-box"><strong>LOUER</strong><small>Prix / jour</small></span>
+          </label>
+          <label class="offer-choice-item">
+            <input type="radio" name="offerType" value="vente">
+            <span class="offer-choice-box"><strong>VENDRE</strong><small>Prix de vente</small></span>
+          </label>
+          <label class="offer-choice-item">
+            <input type="radio" name="offerType" value="both">
+            <span class="offer-choice-box"><strong>LOUER &amp; VENDRE</strong><small>Les deux prix</small></span>
+          </label>
+        </fieldset>
+
+        <div class="form-grid">
+          <label>NOM DE LA PLANCHE <input type="text" name="title" placeholder="The Moule Punch" required></label>
+          <label>SHAPE <select name="shape" required>
+            <option value="">Choisir</option>
+            <option>Shortboard</option>
+            <option>Fish</option>
+            <option>Longboard</option>
+            <option>Mid-length</option>
+            <option>Gun</option>
+            <option>Autre</option>
+          </select></label>
+          <label>TAILLE <input type="text" name="size" placeholder="5'10&quot;" required></label>
+          <label>VOLUME <input type="text" name="volume" placeholder="28,5 L"></label>
+          <label>ÉTAT <select name="condition" required>
+            <option value="">Choisir</option>
+            <option>10/10 · Neuf</option>
+            <option>9/10 · Très bon</option>
+            <option>8/10 · Très bon</option>
+            <option>7/10 · Bon</option>
+            <option>6/10 · Bon</option>
+            <option>5/10 · Usé</option>
+          </select></label>
+          <label>SPOT <select name="spot" required>
+            <option value="">Choisir</option>
+            <option>Le Moule</option>
+            <option>Sainte-Anne</option>
+            <option>Saint-François</option>
+            <option>Le Gosier</option>
+            <option>Basse-Terre</option>
+            <option>Autre spot en Guadeloupe</option>
+          </select></label>
+          <div class="form-price" id="listing-rent-fields">
+            <label>PRIX / JOUR (€) <input type="number" name="rentPrice" min="5" max="300" step="1" placeholder="25" required></label>
+          </div>
+          <div class="form-price" id="listing-sale-fields" hidden>
+            <label>PRIX DE VENTE (€) <input type="number" name="salePrice" min="50" max="5000" step="10" placeholder="520" required></label>
+          </div>
+        </div>
+
+        <label>DESCRIPTION <textarea name="description" rows="3" placeholder="Shape, histoire de la planche, ce qu'elle aime…" required></textarea></label>
+
+        <label class="file-field">PHOTO (optionnel)
+          <input type="file" name="photo" accept="image/*">
+          <small>PNG détouré ou photo verticale. 4 Mo max. Sans photo, un visuel LOKĀS est utilisé.</small>
+        </label>
+
+        <p class="auth-error" id="listing-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--full" type="submit">PUBLIER L'ANNONCE <svg class="icon"><use href="#icon-arrow"/></svg></button>
+        <p class="form-note">Gratuit · paiement en ligne bientôt · annonce visible immédiatement dans le marché.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .pf-view[hidden] { display: block !important; }
+    </style>
+  </noscript>
+
+  <script src="platform.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1120" role="img" aria-label="Photo de planche à venir">
+  <defs>
+    <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f2eb"/>
+      <stop offset="1" stop-color="#cfc9ba"/>
+    </linearGradient>
+  </defs>
+  <path d="M220 54c86 128 112 322 112 500 0 210-38 382-66 486-9 33-83 33-92 0-28-104-66-276-66-486 0-178 26-372 112-500Z" fill="url(#wax)" stroke="#111" stroke-width="6"/>
+  <path d="M220 70v940" fill="none" stroke="#111" stroke-width="4" opacity=".5"/>
+  <path d="M220 170c38 116 52 264 52 384 0 160-24 302-52 392-28-90-52-232-52-392 0-120 14-268 52-384Z" fill="#e2ff00" opacity=".28"/>
+  <text x="220" y="500" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="54" fill="#111">LOKĀS</text>
+  <text x="220" y="545" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="4" fill="#111">PHOTO À VENIR</text>
+  <text x="220" y="640" text-anchor="middle" font-family="monospace" font-size="17" letter-spacing="3" fill="#111" opacity=".65">971 · GUADELOUPE</text>
+</svg>

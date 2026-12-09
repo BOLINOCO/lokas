@@ -1,0 +1,22 @@
+{
+  "name": "lokas-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LOKĀS — plateforme de location et vente de planches de surf en Guadeloupe",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node scripts/db-setup.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "pg": "^8.23.1"
+  }
+}

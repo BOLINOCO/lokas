@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOKĀS — Surf Trading · Guadeloupe</title>
+  <meta name="description" content="LOKĀS : le manifeste du surf trading en Guadeloupe. Location et vente de planches entre locaux au Moule, à Sainte-Anne et Saint-François. La plateforme est séparée : compte, annonces, paiement liquide. Paiement en ligne bientôt.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="LOKĀS — Brutal Surf Trading">
+  <meta property="og:description" content="Loc & vente de planches entre locaux en Guadeloupe. Try before you buy.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/logo-bubble-yellow.png" as="image" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('is-loading');
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('is-loading');
+      var loader = document.getElementById('loader');
+      if (loader) {
+        loader.classList.add('is-done');
+        loader.setAttribute('aria-hidden', 'true');
+      }
+    }, 8000);
+  </script>
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Chargement du site LOKĀS">
+    <div class="loader-inner">
+      <span class="loader-kicker">LOKĀS · GUADELOUPE · 971</span>
+      <img class="loader-logo" src="assets/logo-tag-yellow.png" alt="LOKĀS" width="1200" height="709">
+      <p class="loader-copy">SURF TRADING<span>CHARGEMENT DU MANIFESTE</span></p>
+      <div class="loader-bar" aria-hidden="true"><span id="loader-progress"></span></div>
+      <div class="loader-meta"><span id="loader-percent">00</span><span>%</span><span>WAX ON</span></div>
+    </div>
+    <button class="loader-skip" type="button" data-skip-loader>PASSER <span aria-hidden="true">→</span></button>
+  </div>
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Décor : le mur de béton -->
+  <div class="wall" aria-hidden="true"></div>
+  <div class="wall-grain" aria-hidden="true"></div>
+  <div class="wall-vignette" aria-hidden="true"></div>
+
+  <!-- Icônes -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6.2c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.4 12 2.4 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5S19 14.8 19 9a7 7 0 1 0-14 0c0 5.8 7 12.5 7 12.5Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5 14.6 9l6.9.3-5.4 4.3 1.9 6.7-6-3.8-6 3.8 1.9-6.7-5.4-4.3 6.9-.3L12 2.5Z" fill="currentColor"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5h19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <!-- Filtre peinture / pochoir -->
+  <svg class="svg-filters" aria-hidden="true" focusable="false">
+    <filter id="roughen" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.045" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- En-tête -->
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="LOKĀS, retour en haut">
+        <img src="assets/logo-tag-yellow.png" alt="" class="brand-tag" width="1200" height="709">
+        <span class="brand-meta">SURF TRADING<span>GUADELOUPE · 971</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#concept"><span>01</span> LE CONCEPT</a>
+        <a href="#plateforme"><span>02</span> LA PLATEFORME</a>
+        <a href="#crew"><span>03</span> LE CREW</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-ig" href="https://instagram.com/lokas.gp" target="_blank" rel="noopener" aria-label="Instagram LOKĀS">
+          <svg class="icon"><use href="#icon-instagram"/></svg>
+          <span>IG</span>
+        </a>
+        <a class="btn btn--primary btn--header" href="platform.html">LA PLATEFORME <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Ouvrir le menu</span>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <img src="assets/logo-tag-yellow.png" alt="LOKĀS" class="mobile-menu-logo" width="1200" height="709">
+        <button class="menu-close" type="button" aria-label="Fermer le menu">✕</button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#concept"><span>01</span> LE CONCEPT</a>
+        <a href="#plateforme"><span>02</span> LA PLATEFORME</a>
+        <a href="#crew"><span>03</span> LE CREW</a>
+      </nav>
+      <div class="mobile-menu-ctas">
+        <a class="btn btn--primary" href="platform.html">OUVRIR LA PLATEFORME <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+        <a class="btn btn--outline" href="platform.html#compte">MON COMPTE <svg class="icon"><use href="#icon-arrow"/></svg></a>
+      </div>
+      <div class="mobile-menu-foot">
+        <a href="https://instagram.com/lokas.gp" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+        <span>LE MOULE · SAINTE-ANNE · SAINT-FRANÇOIS</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-side hero-side--left" aria-hidden="true">
+        <span>BITUME &amp; WAX</span>
+        <i></i>
+        <span>EST. 2026</span>
+      </div>
+      <div class="hero-side hero-side--right" aria-hidden="true">
+        <span>16.23° N — 61.53° W</span>
+        <i></i>
+        <span>SCROLL ↓</span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-kicker">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>PLATEFORME COMMUNAUTAIRE · LOC &amp; VENTE DE PLANCHES · 971</span>
+        </div>
+
+        <h1 class="hero-logo">
+          <img src="assets/logo-bubble-yellow.png" alt="LOKĀS" width="1332" height="508">
+        </h1>
+
+        <p class="hero-tagline">
+          <span class="tagline-main">SURF <em>TRADING.</em></span>
+          <span class="tagline-sub">LOC &amp; VENTE DE PLANCHES ENTRE LOCAUX EN GUADELOUPE.</span>
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn--primary btn--hero" href="platform.html">OUVRIR LA PLATEFORME <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+          <a class="btn btn--outline btn--hero" href="#concept">COMPRENDRE LE CONCEPT <svg class="icon"><use href="#icon-arrow"/></svg></a>
+        </div>
+
+        <div class="hero-footnote">
+          <span class="marker-note">l'index explique. la plateforme fait le reste.</span>
+        </div>
+      </div>
+
+      <div class="hero-sticker" aria-hidden="true">
+        <svg viewBox="0 0 140 140">
+          <defs><path id="stamp-path" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
+          <circle cx="70" cy="70" r="53" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+          <text fill="currentColor" font-family="Space Mono, monospace" font-size="8.2" letter-spacing="2.1">
+            <textPath href="#stamp-path">LOCAL ONLY · GUADELOUPE · 971 · LOKĀS ·</textPath>
+          </text>
+          <text x="70" y="68" text-anchor="middle" fill="currentColor" font-family="Archivo Black, sans-serif" font-size="21">LOKĀS</text>
+          <text x="70" y="83" text-anchor="middle" fill="currentColor" font-family="Space Mono, monospace" font-size="7" letter-spacing="2.5">SURF CLUB</text>
+          <path d="M48 92h44" stroke="currentColor" stroke-width="1" opacity=".6"/>
+        </svg>
+      </div>
+
+      <div class="hero-spray" aria-hidden="true"></div>
+      <img class="hero-skull" src="assets/logo-skull-yellow.png" alt="" aria-hidden="true" width="900" height="857">
+    </section>
+
+    <!-- BANDEAU DÉFILANT -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>TRY BEFORE YOU BUY</span><b>✦</b>
+          <span>PLANCHES LOCALES</span><b>✦</b>
+          <span>CAUTIONS SÉCURISÉES</span><b>✦</b>
+          <span>SUR TOUTE L'ILE</span><b>✦</b>
+          <span>ET MEME SUR LES ILES VOISINES</span><b>✦</b>
+          <span>GOOD BOARDS</span><b>✦</b>
+          <span>NO COMPROMISE</span><b>✦</b>
+        </div>
+        <div class="marquee-group">
+          <span>TRY BEFORE YOU BUY</span><b>✦</b>
+          <span>PLANCHES LOCALES</span><b>✦</b>
+          <span>CAUTIONS SÉCURISÉES</span><b>✦</b>
+          <span>LE MOULE</span><b>✦</b>
+          <span>SAINTE-ANNE</span><b>✦</b>
+          <span>SAINT-FRANÇOIS</span><b>✦</b>
+          <span>NO COMPROMISE</span><b>✦</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCEPT -->
+    <section class="section concept" id="concept">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index"><i>01</i> LE CONCEPT</span>
+          <span class="section-meta">LOKĀS · 971 · GUADELOUPE</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-copy reveal">
+            <h2 class="section-title">LES PLANCHES DES LOCAUX,<br>EN <span class="hl">CIRCUIT COURT.</span></h2>
+            <p class="lead">Ici, on explique. <mark>Sur la plateforme, on ride.</mark> LOKĀS connecte les riders de Guadeloupe : tu réserves une planche, tu en achètes une, ou tu mets la tienne en ligne. Try before you buy.</p>
+            <p class="body-copy">Au Moule, à Sainte-Anne ou Saint-François, les boards des riders du coin tournent déjà. Pas de shop aseptisé, pas de location de masse : des planches qui ont pris des lignes, des locaux qui savent où ça marche, et un prix honnête. L'index raconte le projet. La plateforme s'occupe du reste.</p>
+
+            <span class="marker-note marker-note--concept">la plateforme est juste là →</span>
+          </div>
+
+          <div class="manifesto">
+            <article class="manifesto-card reveal" style="--delay: 60ms; --tilt: -1.2deg">
+              <span class="manifesto-num" aria-hidden="true">01</span>
+              <div class="manifesto-icon"><svg class="icon"><use href="#icon-pin"/></svg></div>
+              <h3>PLANCHES LOCALES</h3>
+              <p>Les planches des riders de Guadeloupe, pas celles d'un warehouse à l'autre bout du monde.</p>
+              <span class="manifesto-tag">LOCAL ONLY</span>
+            </article>
+
+            <article class="manifesto-card reveal" style="--delay: 130ms; --tilt: 1deg">
+              <span class="manifesto-num" aria-hidden="true">02</span>
+              <div class="manifesto-icon"><svg class="icon"><use href="#icon-star"/></svg></div>
+              <h3>TRY BEFORE YOU BUY</h3>
+              <p>Une session, deux sessions, une semaine. Tu rides la board avant de sortir le billet.</p>
+              <span class="manifesto-tag">TEST &amp; RIDE</span>
+            </article>
+
+            <article class="manifesto-card reveal" style="--delay: 200ms; --tilt: -0.6deg">
+              <span class="manifesto-num" aria-hidden="true">03</span>
+              <div class="manifesto-icon"><svg class="icon"><use href="#icon-shield"/></svg></div>
+              <h3>CAUTIONS SÉCURISÉES</h3>
+              <p>Caution, assurance, état des boards : tout est cadré. Tu rides l'esprit tranquille.(sauf si tu as prévu de casser la board)</p>
+              <span class="manifesto-tag">SAFE DEAL</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="concept-bottom reveal">
+          <div class="concept-bottom-item">
+            <svg class="icon"><use href="#icon-lock"/></svg>
+            <span>Liquide · Stripe bientôt</span>
+          </div>
+          <div class="concept-bottom-item">
+            <svg class="icon"><use href="#icon-shield"/></svg>
+            <span>Caution encadrée</span>
+          </div>
+          <div class="concept-bottom-item">
+            <svg class="icon"><use href="#icon-check"/></svg>
+            <span>Boards vérifiées</span>
+          </div>
+          <div class="concept-bottom-item concept-bottom-item--note">
+            <span class="marker-note">0 % cash · 2 % en ligne.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA PLATEFORME -->
+    <section class="section how" id="plateforme">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index"><i>02</i> LA PLATEFORME</span>
+          <span class="section-meta">LOC · VENTE · COMPTE · 971</span>
+        </div>
+
+        <div class="how-head">
+          <h2 class="section-title reveal">UN COMPTE.<br>DES PLANCHES.<br><span class="hl">DEUX FAÇONS DE PAYER.</span></h2>
+          <p class="how-intro reveal">L'index, c'est le manifeste. La plateforme, c'est le marché : tu crées ton compte, tu publies ou tu choisis une planche, puis tu règles comme tu veux.</p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card reveal" style="--tilt:-1.2deg">
+            <span class="how-num">01</span>
+            <h3>CRÉE TON COMPTE</h3>
+            <p>Ton espace perso pour réserver, acheter et gérer tes annonces. Gratuit, local, sans engagement.</p>
+            <span class="how-tag">30 SECONDES</span>
+          </article>
+
+          <article class="how-card reveal" style="--tilt:0.8deg">
+            <span class="how-num">02</span>
+            <h3>PUBLIE OU CHOISIS</h3>
+            <p>Chaque annonce affiche clairement son offre : à louer, à vendre, ou les deux. Fini le doute.</p>
+            <span class="how-tag">À LOUER / À VENDRE</span>
+          </article>
+
+          <article class="how-card reveal" style="--tilt:-0.6deg">
+            <span class="how-num">03</span>
+            <h3>PAIE COMME TU VEUX</h3>
+            <p>Liquide en main propre à la remise (0 % de commission). Le paiement en ligne arrive bientôt, avec 2 % de commission.</p>
+            <span class="how-tag">CASH / STRIPE</span>
+          </article>
+        </div>
+
+        <div class="how-cta reveal">
+          <div class="how-cta-copy">
+            <span class="how-cta-kicker">PRÊT À RIDER ?</span>
+            <p>Le marché, les annonces et ton espace compte sont sur la plateforme.</p>
+          </div>
+          <div class="how-cta-actions">
+            <a class="btn btn--primary" href="platform.html">OUVRIR LA PLATEFORME <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+            <a class="btn btn--outline" href="platform.html#compte">CRÉER MON COMPTE <svg class="icon"><use href="#icon-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="how-payments reveal">
+          <span class="pay-chip"><svg class="icon"><use href="#icon-lock"/></svg> LIQUIDE EN MAIN PROPRE</span>
+          <span class="pay-chip pay-chip--stripe"><svg class="icon"><use href="#icon-card"/></svg> STRIPE · BIENTÔT</span>
+          <span class="how-pay-note">0 % en liquide · paiement en ligne bientôt.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREW -->
+    <section class="section crew" id="crew">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index"><i>03</i> LE CREW</span>
+          <span class="section-meta">SPONSORING RIDERS LOCAUX · 971</span>
+        </div>
+
+        <div class="crew-panel reveal">
+          <span class="hazard-tape" aria-hidden="true"></span>
+          <span class="tape tape--crew-tl" aria-hidden="true"></span>
+          <span class="tape tape--crew-br" aria-hidden="true"></span>
+
+          <div class="crew-panel-head">
+            <span class="crew-kicker">LOKĀS CREW / SPONSORING RIDERS LOCAUX</span>
+            <span class="crew-panel-mark">EST. 2026</span>
+          </div>
+
+          <div class="crew-grid">
+            <div class="crew-copy">
+              <h2 class="section-title section-title--crew">REJOINS<br>LE <span class="hl">CREW.</span></h2>
+              <p class="lead">On sponsorise les riders locaux. Si tu rides en Guadeloupe, on te file un coup de main : boards, visibilité, sessions. Et si tu as une planche qui dort, la plateforme s'occupe de la mettre entre de bonnes mains.</p>
+
+              <ul class="crew-list">
+                <li><span>01</span> Une annonce en ligne en 2 minutes, depuis ton compte.</li>
+                <li><span>02</span> Un rider local vérifié, un spot, un prix juste.</li>
+                <li><span>03</span> 0 % en liquide · 2 % en ligne (bientôt).</li>
+              </ul>
+
+              <div class="crew-actions">
+                <a class="btn btn--primary" href="platform.html">OUVRIR LA PLATEFORME <svg class="icon"><use href="#icon-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="https://instagram.com/lokas.gp" target="_blank" rel="noopener">REJOINDRE LE CREW <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+              </div>
+              <p class="crew-note"><span class="marker-note">2 minutes chrono.</span> Gratuit. Local. Sans engagement.</p>
+            </div>
+
+            <div class="crew-side">
+              <div class="rider-stickers" aria-label="Riders du crew">
+                <div class="rider-sticker rider-sticker--1">
+                  <span class="rider-initials">V</span>
+                  <span class="rider-name">VIC</span>
+                  <span class="rider-spot">LE GOSIER 190</span>
+                  <span class="rider-tag">MAIN CREW</span>
+                </div>
+                <div class="rider-sticker rider-sticker--2">
+                  <span class="rider-initials">M</span>
+                  <span class="rider-name">MAÏA</span>
+                  <span class="rider-spot">SAINTE-ANNE</span>
+                  <span class="rider-tag">CREW</span>
+                </div>
+                <div class="rider-sticker rider-sticker--3">
+                  <span class="rider-initials">J</span>
+                  <span class="rider-name">JO</span>
+                  <span class="rider-spot">SAINT-FRANÇOIS</span>
+                  <span class="rider-tag">CREW</span>
+                </div>
+              </div>
+
+              <div class="crew-stats">
+                <div><strong>03</strong><span>planches<br>en ligne</span></div>
+                <div><strong>10</strong><span>spots<br>en Guadeloupe</span></div>
+                <div><strong>2%</strong><span>commission<br>en ligne (bientôt)</span></div>
+              </div>
+
+              <span class="marker-note crew-side-note">on ride local,<br>on sponsorise local.</span>
+              <span class="crew-stamp" aria-hidden="true">CREW<br>ONLY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-tag-yellow.png" alt="LOKĀS" class="footer-logo" width="1200" height="709" loading="lazy">
+        <img src="assets/logo-skull-yellow.png" alt="" class="footer-skull" width="900" height="857" loading="lazy" aria-hidden="true">
+        <p>BITUME &amp; WAX.<br>STREET, BRUTAL, NO COMPROMISE.</p>
+        <span class="footer-made"><svg class="icon"><use href="#icon-sun"/></svg> FAIT EN GUADELOUPE · 971</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Liens rapides">
+        <div>
+          <h3>LE SITE</h3>
+          <a href="#concept">Le concept</a>
+          <a href="platform.html">La plateforme</a>
+          <a href="#crew">Le crew</a>
+        </div>
+        <div>
+          <h3>INFOS</h3>
+          <a href="#" data-placeholder="Mentions légales — page à venir">Mentions légales</a>
+          <a href="#" data-placeholder="CGU — page à venir">CGU</a>
+          <a href="#" data-placeholder="Cookies — page à venir">Cookies</a>
+        </div>
+      </nav>
+
+      <div class="footer-contact">
+        <h3>REJOINS LE MOUVEMENT</h3>
+        <a href="https://instagram.com/lokas.gp" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-instagram"/></svg> INSTAGRAM ↗</a>
+        <a href="mailto:hello@lokas.gp">HELLO@LOKAS.GP</a>
+        <p>Le Moule · Sainte-Anne · Saint-François</p>
+        <span class="footer-note">Pas de newsletter chiante.<br>Juste des boards et des sessions.</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> LOKĀS</span>
+      <span class="footer-legal"><a href="#" data-placeholder="Mentions légales — page à venir">MENTIONS LÉGALES</a> / <a href="#" data-placeholder="Cookies — page à venir">COOKIES</a></span>
+      <span class="footer-signature">BITUME &amp; WAX · GUADELOUPE</span>
+    </div>
+
+    <div class="vent-zone" aria-hidden="true">
+      <div class="container vent-inner">
+        <span class="vent-label">AIR / 971</span>
+        <img src="assets/grille.jpg" alt="" class="vent-grille" width="840" height="708" loading="lazy">
+        <span class="vent-label vent-label--right">SORTIE ↑</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Retour en haut">
+    <svg class="icon"><use href="#icon-arrow"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .loader { display: none !important; }
+      html.is-loading, html.is-loading body { overflow: auto !important; }
+    </style>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
