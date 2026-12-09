@@ -126,9 +126,11 @@ if (!IS_VERCEL) {
 
 // Sur Vercel, "/" arrive dans la fonction Express (le CDN ne fait pas
 // de résolution d'index pour la racine) : on sert explicitement l'accueil.
-app.get('/', (req, res, next) => {
+app.get('/', (req, res) => {
   res.sendFile(path.join(STATIC_DIR, 'index.html'), (error) => {
-    if (error) next(error);
+    // Si le fichier n'est pas dans le bundle de la fonction, on redirige
+    // vers la version servie par le CDN.
+    if (error && !res.headersSent) res.redirect(302, '/index.html');
   });
 });
 
