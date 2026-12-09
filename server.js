@@ -124,6 +124,14 @@ if (!IS_VERCEL) {
   app.use(express.static(STATIC_DIR, { extensions: ['html'] }));
 }
 
+// Sur Vercel, "/" arrive dans la fonction Express (le CDN ne fait pas
+// de résolution d'index pour la racine) : on sert explicitement l'accueil.
+app.get('/', (req, res, next) => {
+  res.sendFile(path.join(STATIC_DIR, 'index.html'), (error) => {
+    if (error) next(error);
+  });
+});
+
 /* ---------- Santé ---------- */
 app.get('/api/health', route(async (req, res) => {
   await store.init();
@@ -335,8 +343,9 @@ app.get('/api/orders/mine', requireAuth, route(async (req, res) => {
 /* ---------- 404 / erreurs ---------- */
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Route inconnue.' });
-  if (IS_VERCEL) return res.status(404).end();
-  res.status(404).sendFile(path.join(STATIC_DIR, '404.html'));
+  res.status(404).sendFile(path.join(STATIC_DIR, '404.html'), (error) => {
+    if (error && !res.headersSent) res.end();
+  });
 });
 
 app.use((error, req, res, next) => {
