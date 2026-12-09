@@ -13,11 +13,11 @@ Direction artistique : **Bitume & Wax** — mur de béton continu, logo tête de
 | --- | --- | --- |
 | Front | HTML/CSS/JS vanilla, servi par Express | `public/**` servi par le CDN Vercel |
 | API | Express (`server.js`) | Même app Express exécutée comme fonction Vercel |
-| Base | SQLite (`node:sqlite`) | Postgres Supabase (`DATABASE_URL`) |
+| Base | SQLite (`node:sqlite`) | Supabase (API REST ou Postgres direct) |
 | Photos | `uploads/` | Supabase Storage (bucket `boards`) |
 | Paiement | Liquide uniquement | Liquide uniquement — Stripe « bientôt » |
 
-Le serveur choisit automatiquement son backend : `DATABASE_URL` présent → Postgres, sinon SQLite en local. Sur Vercel, SQLite et le disque local ne sont pas utilisés.
+Le serveur choisit automatiquement son backend : `DATABASE_URL` présent → Postgres, sinon `SUPABASE_URL` + clé → API Supabase (PostgREST), sinon SQLite en local. Sur Vercel, SQLite et le disque local ne sont pas utilisés.
 
 ## Lancer en local
 
@@ -43,9 +43,10 @@ Copier `.env.example` en `.env` pour le développement. Sur Vercel, les mêmes v
 | Variable | Défaut | Rôle |
 | --- | --- | --- |
 | `PORT` | `8787` | Port HTTP local (ignoré par Vercel) |
-| `DATABASE_URL` | — | Chaîne Postgres Supabase (pooler, port 6543). Sans elle : SQLite en local |
-| `SUPABASE_URL` | — | URL du projet Supabase (Storage) |
-| `SUPABASE_SERVICE_ROLE_KEY` | — | Clé `service_role` (serveur uniquement, jamais côté navigateur) |
+| `LOKAS_STORE` | `auto` | Force le backend : `sqlite`, `pg` ou `supabase` |
+| `DATABASE_URL` | — | Connexion Postgres directe (optionnelle). Prioritaire si présente |
+| `SUPABASE_URL` | — | URL du projet Supabase (API + Storage), sans `/rest/v1/` |
+| `SUPABASE_SERVICE_ROLE_KEY` | — | Clé secrète (`sb_secret_…` ou `service_role`), serveur uniquement |
 | `SUPABASE_BUCKET` | `boards` | Bucket public des photos |
 | `COOKIE_SECURE` | `false` | Force le cookie `Secure` (automatique sur Vercel) |
 | `SEED_DEMO` | `true` | Peuple la base SQLite locale avec la démo |
@@ -70,10 +71,12 @@ Copier `.env.example` en `.env` pour le développement. Sur Vercel, les mêmes v
 
 1. Créer un projet sur [supabase.com](https://supabase.com).
 2. **SQL Editor** → coller le contenu de `supabase/schema.sql` → exécuter. Cela crée les tables, les index, active RLS et crée le bucket public `boards`.
-3. **Settings → Database → Connection string → URI** : copier la chaîne du pooler (port `6543`) dans `DATABASE_URL`.
-4. **Settings → API** : copier `Project URL` dans `SUPABASE_URL` et la clé `service_role` dans `SUPABASE_SERVICE_ROLE_KEY`.
+3. **Settings → Data API** : copier `Project URL` dans `SUPABASE_URL` (sans `/rest/v1/`).
+4. **Settings → API Keys** : copier la clé `service_role` (ou `sb_secret_…`) dans `SUPABASE_SERVICE_ROLE_KEY`.
 
-En local, on peut appliquer le schéma directement :
+Avec ces deux variables, le serveur passe par l'API Supabase (PostgREST) : **aucun `DATABASE_URL` n'est nécessaire**, et c'est la voie recommandée pour Vercel (la connexion Postgres directe est en IPv6 et le pooler demande le mot de passe de la base).
+
+Si tu préfères une connexion Postgres directe, ouvre **Connect → Transaction pooler** (port `6543`) et mets l'URI dans `DATABASE_URL`. En local, applique alors le schéma avec :
 
 ```bash
 DATABASE_URL="postgresql://..." npm run db:setup
@@ -98,8 +101,8 @@ git push -u origin main
 
 1. [vercel.com/new](https://vercel.com/new) → importer le dépôt `BOLINOCO/lokas`.
 2. Framework preset : **Express** (détecté automatiquement).
-3. Ajouter les variables `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET`.
-4. Déployer, puis tester `https://<projet>.vercel.app/api/health` : la réponse doit indiquer `"database":"postgres"`.
+3. Ajouter les variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET` (et `DATABASE_URL` seulement si tu utilises Postgres direct).
+4. Déployer, puis tester `https://<projet>.vercel.app/api/health` : la réponse doit indiquer `"database":"supabase"` (ou `"postgres"` avec `DATABASE_URL`).
 
 CLI équivalente :
 
@@ -117,9 +120,10 @@ lokas/
 ├── server.js               # app Express (API + static en local)
 ├── lib/
 │   ├── auth.js             # scrypt, cookies, sessions
-│   ├── store.js            # choix SQLite / Postgres
+│   ├── store.js            # choix SQLite / Postgres / API Supabase
 │   ├── store-sqlite.js     # backend local
-│   ├── store-pg.js         # backend Supabase
+│   ├── store-pg.js         # backend Postgres direct
+│   ├── store-supabase.js   # backend API Supabase (PostgREST)
 │   ├── storage.js          # uploads locaux ou Supabase Storage
 │   └── store-missing.js    # erreur explicite si rien n'est configuré
 ├── supabase/schema.sql     # tables, index, RLS, bucket
@@ -161,7 +165,7 @@ Authentification : cookie httpOnly `lokas_session`, mots de passe hachés en `sc
 
 - `data/`, `uploads/`, `node_modules/`, `server.js` et `package.json` ne sont pas servis publiquement.
 - Les prix et totaux sont recalculés côté serveur ; le client ne peut pas imposer un montant.
-- RLS est activé sur toutes les tables : la clé `anon` ne peut rien lire. Seul le serveur (rôle `postgres`) accède aux données.
+- RLS est activé sur toutes les tables : la clé `anon` ne peut rien lire. Seul le serveur, via la clé `service_role`, accède aux données.
 - La clé `service_role` ne doit jamais être exposée au navigateur.
 - **Stripe n'est pas encore branché** : le paiement en ligne est présenté comme « bientôt » et l'API le refuse. La commission de 2 % est prévue mais pas facturée.
 - Pas encore de vérification d'email, de réinitialisation de mot de passe, de limitation de débit sur l'auth ni de modération des annonces.
@@ -179,7 +183,7 @@ Authentification : cookie httpOnly `lokas_session`, mots de passe hachés en `sc
 ## Notes techniques
 
 - Aucun framework front, aucun build : HTML5 + CSS3 + JavaScript vanilla.
-- Serveur : Express + `multer` (mémoire, 4 Mo max), `pg` pour Supabase, `node:sqlite` pour le local.
+- Serveur : Express + `multer` (mémoire, 4 Mo max), `@supabase/supabase-js` (API + Storage), `pg` en option pour Postgres direct, `node:sqlite` pour le local.
 - Les polices sont servies localement (`public/assets/fonts/`) : pas d'appel Google Fonts.
 - Le site respecte `prefers-reduced-motion` sur la page manifeste.
 
